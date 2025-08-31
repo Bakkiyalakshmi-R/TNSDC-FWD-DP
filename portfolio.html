@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>R. Bakkiyalakshmi | AI Developer Portfolio</title>
+  <style>
+    * {margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+    body {
+      background: #05010f;
+      color: #e0f7fa;
+      overflow-x: hidden;
+    }
+    /* Initial hidden state */
+section h2 {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease-out;
+  color: #38bdf8;
+  text-shadow: 0 0 0 #38bdf8;
+}
+
+/* Visible state */
+section h2.visible {
+  opacity: 1;
+  transform: translateY(0);
+  text-shadow: 0 0 10px #38bdf8, 0 0 20px #38bdf8;
+}
+
+
+    /* Background */
+    canvas {
+      position: fixed;
+      top:0; left:0;
+      width:100%; height:100%;
+      z-index:-1;
+      background: radial-gradient(circle at 50% 50%, #0f172a, #05010f);
+    }
+
+    /* Header */
+    header {
+      background: rgba(10, 10, 30, 0.7);
+      backdrop-filter: blur(10px);
+      padding: 20px 50px;
+      display:flex;justify-content:space-between;align-items:center;
+      position:sticky;top:0;z-index:1000;
+      border-bottom:1px solid rgba(56,189,248,0.2);
+    }
+    header h1 {
+      color:#38bdf8;
+      text-shadow:0 0 15px #38bdf8;
+      font-size:1.5rem;
+      
+    }
+    nav {
+      display:flex; gap:20px;
+    }
+    nav a {
+      position:relative;
+      padding:5px 10px;
+      text-decoration:none;
+      color:#e0f7fa;
+      font-weight:500;
+      transition:0.3s;
+    }
+    nav a::after {
+      content:"";
+      position:absolute;
+      left:0; bottom:-5px;
+      width:0%; height:2px;
+      background:#38bdf8;
+      transition:width 0.3s;
+    }
+    nav a:hover::after, nav a.active::after {
+      width:100%;
+    }
+    nav a:hover, nav a.active {color:#38bdf8;text-shadow:0 0 8px #38bdf8;}
+
+
+    /* Hero */
+    .hero {
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:left;
+      gap:50px;
+      flex-wrap:wrap;
+    }
+    .hero-text {max-width:500px;}
+    .hero h2 {
+      font-size:2.8rem;
+      color:#38bdf8;
+      margin-bottom:15px;
+      text-shadow:0 0 20px #38bdf8;
+    }
+    .glitch {
+      font-size:1.5rem;
+      animation:glitch 2s infinite;
+    }
+    @keyframes glitch {
+      0% { text-shadow:2px 2px #38bdf8, -2px -2px #ff00ff;}
+      50% { text-shadow:0 0 5px #38bdf8;}
+      100% { text-shadow:0 0 15px #ff00ff;}
+    }
+    .btn {
+  display: inline-block;
+  margin-top: 20px;   /* 👈 add spacing above the button */
+  text-decoration: none;
+  padding: 12px 28px;
+  background: transparent;
+  border: 2px solid #38bdf8;
+  color: #38bdf8;
+  font-weight: bold;
+  border-radius: 30px;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background: #38bdf8;
+  color: #0f172a;
+  box-shadow: 0 0 15px #38bdf8, 0 0 30px #38bdf8;
+  transform: scale(1.05);
+}
+
+    .hero-img img {
+      width:280px;
+      max-width:100%;
+      filter: drop-shadow(0 0 25px #38bdf8);
+      animation: float 3s ease-in-out infinite;
+      border-radius:20px;
+    }
+    @keyframes float {
+      0% { transform: translateY(0px);}
+      50% { transform: translateY(-15px);}
+      100% { transform: translateY(0px);}
+    }
+
+    /* Sections */
+    section {
+      padding:80px 50px;
+      opacity:0;transform:translateY(40px);
+      transition:all 1s ease-out;
+      scroll-margin-top:100px;
+    }
+    section.visible {opacity:1;transform:translateY(0);}
+    section h2 {
+      text-align:center;
+      margin-bottom:40px;
+      font-size:2rem;
+      color:#38bdf8;
+      text-shadow:0 0 10px #38bdf8;
+    }
+
+    /*about */
+    .about-container {
+  display:flex; flex-wrap:wrap; gap:50px; justify-content:center;
+}
+.about-left {
+  max-width:450px; display:flex; flex-direction:column; gap:20px;
+}
+.about-left h3 { color:#38bdf8; font-size:1.8rem; text-shadow:0 0 12px #38bdf8; }
+.typing { font-size:1.3rem; color:#0ea5e9; height:2rem; }
+
+/* Fun cards */
+.fun-cards { display:flex; flex-wrap:wrap; gap:15px; margin-top:15px; }
+.fun-cards .card {
+  background: #1e293b; padding:12px; border-radius:12px; cursor:pointer;
+  border:1px solid #334155; transition:0.3s;
+}
+.fun-cards .card:hover {
+  border-color:#38bdf8; box-shadow:0 0 12px #38bdf8aa; transform:scale(1.05);
+}
+
+/* Timeline */
+.about-right { max-width:500px; position:relative; }
+.timeline { display:flex; flex-direction:column; gap:20px; }
+.milestone { padding:10px 20px; background:rgba(56,189,248,0.1); border-radius:10px; cursor:pointer; border:1px solid #38bdf8; transition:0.3s; }
+.milestone:hover { background:rgba(56,189,248,0.3); transform:scale(1.05); }
+.milestone-popup {
+  position:absolute; left:105%; top:0;
+  width:220px; background:rgba(56,189,248,0.2);
+  padding:15px; border-radius:12px;
+  opacity:0; pointer-events:none; transition:opacity 0.3s;
+}
+.milestone-popup strong { color:#38bdf8; }
+
+    /* Cards */
+    .grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+      gap:25px;
+      overflow: visible;
+    }
+    .card {
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(56,189,248,0.3);
+      padding:25px;
+      border-radius:15px;
+      backdrop-filter:blur(10px);
+      box-shadow:0 0 15px rgba(56,189,248,0.2);
+      transition:0.4s;
+    }
+    .card:hover {
+      transform:translateY(-8px) scale(1.02);
+      box-shadow:0 0 25px rgba(56,189,248,0.6);
+    }
+    .card h3 {margin-bottom:12px;color:#fff;}
+
+    /* Education Timeline */
+    .timeline {
+      position:relative;
+      margin:0 auto;
+      max-width:700px;
+    }
+    .timeline::after {
+      content:"";
+      position:absolute;
+      width:4px;
+      background:#38bdf8;
+      top:0; bottom:0;
+      left:50%; margin-left:-2px;
+    }
+    .edu-item {
+      padding:20px;
+      position:relative;
+      width:50%;
+    }
+    .edu-item.left {left:0;}
+    .edu-item.right {left:50%;}
+    .edu-item::before {
+      content:"";
+      position:absolute;
+      width:20px; height:20px;
+      right:-10px; top:25px;
+      background:#38bdf8;
+      border-radius:50%;
+      z-index:1;
+    }
+    .edu-item.right::before {left:-10px;}
+    .edu-content {
+      padding:20px;
+      background:rgba(255,255,255,0.05);
+      border-radius:10px;
+      border:1px solid rgba(56,189,248,0.3);
+      box-shadow:0 0 15px rgba(56,189,248,0.3);
+    }
+
+    /* Skills Section */
+   .skill-block {
+  background: #1e293b;
+  border-radius: 12px;
+  padding: 15px;
+  margin: 15px 0;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: 1px solid #334155;
+}
+.skill-block:hover {
+  border-color: #38bdf8;
+  box-shadow: 0 0 12px #38bdf8aa;
+}
+
+.skill-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.toggle-icon {
+  font-size: 22px;
+  font-weight: bold;
+  color: #38bdf8;
+  transition: transform 0.3s ease;
+}
+
+.skill-block.active .toggle-icon {
+  transform: rotate(45deg); /* + turns into × */
+}
+
+/* Collapsible sub-skills */
+.sub-skills {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.6s ease, opacity 0.6s ease;
+  margin-top: 10px;
+}
+
+.skill-block.active .sub-skills {
+  max-height: 500px;
+  opacity: 1;
+}
+
+/* Sub-skill items */
+.sub-skill {
+  margin: 10px 0;
+}
+
+.progress {
+  background: #334155;
+  border-radius: 10px;
+  height: 10px;
+  margin-top: 4px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0; /* Start at 0 */
+  border-radius: 10px;
+  background: linear-gradient(90deg, #38bdf8, #0ea5e9);
+  box-shadow: 0 0 8px #38bdf8;
+  transition: width 1.2s ease-in-out;
+}
+
+/*project*/
+/* Project Cards */
+.project-card {
+  opacity: 0;
+  transform: translateX(-50px) scale(0.95); /* default from left */
+  transition: all 0.6s ease-out;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+.project-card.right {
+  transform: translateX(50px) scale(0.95); /* from right */
+}
+
+.project-card.visible {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+.project-card:hover {
+  transform: rotateY(8deg) rotateX(5deg) scale(1.05); /* hover effect */
+  box-shadow: 0 15px 30px rgba(56,189,248,0.5);
+}
+
+
+    /* Contact Form */
+    .contact-form {
+      max-width:500px;
+      margin:0 auto;
+      display:flex;
+      flex-direction:column;
+      gap:15px;
+    }
+    .contact-form input, .contact-form textarea {
+      padding:12px;
+      border-radius:10px;
+      border:1px solid rgba(56,189,248,0.4);
+      background:rgba(255,255,255,0.05);
+      color:#e0f7fa;
+    }
+    .contact-form input:focus, .contact-form textarea:focus {
+      outline:none;
+      border-color:#38bdf8;
+      box-shadow:0 0 10px rgba(56,189,248,0.6);
+    }
+    .contact-form button {
+      background:#38bdf8;
+      color:#05010f;
+      padding:12px;
+      border:none;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:bold;
+      transition:0.3s;
+    }
+    .contact-form button:hover {
+      background:#0ea5e9;
+      box-shadow:0 0 15px #38bdf8;
+    }
+
+    footer {
+      text-align:center;
+      padding:20px;
+      color:#94a3b8;
+      border-top:1px solid rgba(56,189,248,0.2);
+      margin-top:40px;
+    }
+
+    #testimonials {
+  text-align: center;
+  padding: 80px 20px;
+  background: transparent; /* match your theme */
+  color: #f1f1f1;
+}
+
+#testimonials h2 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+}
+
+.carousel {
+  position: relative;
+  max-width: 700px;
+  margin: auto;
+  overflow: hidden;
+}
+
+.carousel-item {
+  display: none;
+  padding: 25px;
+  font-size: 1.2rem;
+  font-style: italic;
+  background: rgba(255, 255, 255, 0.05); 
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+  transition: opacity 0.6s ease;
+}
+
+.carousel-item.active {
+  display: block;
+  opacity: 1;
+}
+
+.carousel button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.1);
+  border: none;
+  font-size: 2rem;
+  padding: 8px 12px;
+  cursor: pointer;
+  color: #fff;
+  border-radius: 50%;
+  transition: background 0.3s;
+}
+
+.carousel button:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+/* --- Orbit Section --- */
+
+/* Tech Stack heading (same effect as other h2) */
+#orbit h2 {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease-out;
+  color: #38bdf8; /* cyan */
+  text-shadow: 0 0 0 #38bdf8;
+}
+
+#orbit h2.visible {
+  opacity: 1;
+  transform: translateY(0);
+  text-shadow: 0 0 10px #38bdf8, 0 0 20px #38bdf8;
+}
+
+/* Center AI word with same glowing transition */
+.orbit-center {
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle at center, #38bdf8, #9333ea);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0f172a; /* dark background contrast */
+  font-weight: bold;
+  font-size: 22px;
+  margin: auto;
+  position: relative;
+  z-index: 2;
+
+  /* start hidden */
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.8s ease-out;
+  text-shadow: 0 0 0 #38bdf8;
+}
+
+.orbit-center.visible {
+  opacity: 1;
+  transform: scale(1);
+  text-shadow: 0 0 10px #38bdf8, 0 0 20px #9333ea;
+}
+/* --- Orbit Section --- */
+#orbit {
+  padding: 100px 20px;
+  text-align: center;
+  position: relative;
+}
+
+#orbit h2 {
+  font-size: 36px;
+  color: var(--cyan);
+  margin-bottom: 40px;
+  text-shadow: var(--glow);
+}
+
+.orbit-center {
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle at center, var(--cyan), var(--purple));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--bg);
+  font-weight: bold;
+  font-size: 20px;
+  box-shadow: var(--glow);
+  margin: auto;
+  position: relative;
+  z-index: 2;
+}
+
+.orbit-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 350px;
+  height: 350px;
+  border: 1px dashed rgba(56,189,248,0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: spin 25s linear infinite;
+}
+
+.orbit-icon {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--panel);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  color: var(--cyan);
+  box-shadow: var(--glow);
+}
+
+/* Position icons around circle */
+.orbit-icon:nth-child(1) { top: 0%; left: 50%; transform: translate(-50%, -50%); }
+.orbit-icon:nth-child(2) { top: 25%; left: 95%; transform: translate(-50%, -50%); }
+.orbit-icon:nth-child(3) { top: 75%; left: 95%; transform: translate(-50%, -50%); }
+.orbit-icon:nth-child(4) { top: 100%; left: 50%; transform: translate(-50%, -50%); }
+.orbit-icon:nth-child(5) { top: 75%; left: 5%; transform: translate(-50%, -50%); }
+.orbit-icon:nth-child(6) { top: 25%; left: 5%; transform: translate(-50%, -50%); }
+
+@keyframes spin {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+/* ==================== RESPONSIVE DESIGN ==================== */
+
+/* Tablets (≤ 1024px) */
+@media (max-width: 1024px) {
+  body {
+    font-size: 15px;
+  }
+
+  header h1 {
+    font-size: 2rem;
+  }
+
+  header p {
+    font-size: 1rem;
+  }
+
+  #orbit {
+    height: 280px;
+  }
+
+  .timeline {
+    width: 90%;
+  }
+}
+
+/* Small tablets & large phones (≤ 768px) */
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 1.8rem;
+  }
+
+  nav ul {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  section {
+    padding: 60px 20px;
+  }
+
+  .skills-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .timeline::before {
+    left: 20px;
+  }
+
+  .timeline-content {
+    width: 85%;
+  }
+
+  .orbit-object {
+    width: 80px;
+    height: 80px;
+  }
+}
+
+/* Mobile (≤ 480px) */
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 1.5rem;
+  }
+
+  header p {
+    font-size: 0.9rem;
+  }
+
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  section h2 {
+    font-size: 1.3rem;
+  }
+
+  .timeline-content {
+    width: 100%;
+    margin-left: 40px;
+    font-size: 0.9rem;
+  }
+
+  .orbit-object {
+    width: 60px;
+    height: 60px;
+  }
+
+  .skill-header {
+    font-size: 1rem;
+  }
+}
+/* ===== Left fixed hamburger (doesn't affect header layout) ===== */
+.hamburger{
+  position: fixed;            /* stays at top-left on all sizes */
+  top: 16px;
+  left: 16px;                 /* "from your side left" */
+  z-index: 1200;              /* above the sticky header */
+  background: rgba(56,189,248,0.12);
+  border: 1px solid rgba(56,189,248,0.6);
+  color: #38bdf8;
+  font-size: 22px;
+  line-height: 1;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+.hamburger:hover{ box-shadow: 0 0 15px rgba(56,189,248,0.5); }
+
+/* ===== Slide-out left drawer ===== */
+.drawer-backdrop{
+  position: fixed; inset: 0;
+  background: rgba(2,6,23,0.55);
+  backdrop-filter: blur(2px);
+  opacity: 0; visibility: hidden;
+  transition: opacity .25s ease;
+  z-index: 1090;
+}
+.drawer-backdrop.show{ opacity: 1; visibility: visible; }
+
+.drawer{
+  position: fixed; top: 0; left: 0;
+  height: 100vh; width: 280px; max-width: 82vw;
+  background: rgba(10,10,30,0.96);
+  border-right: 1px solid rgba(56,189,248,0.25);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+  transform: translateX(-100%);
+  transition: transform .3s ease;
+  z-index: 1105;
+}
+.drawer.open{ transform: translateX(0); }
+
+.drawer-close{
+  position: absolute; top: 10px; right: 12px;
+  background: transparent; border: none;
+  color: #e0f7fa; font-size: 28px; cursor: pointer;
+}
+
+.drawer-nav{
+  padding: 70px 18px 20px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.drawer-nav a{
+  display: block;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: #e0f7fa; text-decoration: none;
+  border: 1px solid transparent;
+}
+.drawer-nav a:hover{
+  color: #38bdf8;
+  border-color: rgba(56,189,248,0.35);
+  box-shadow: 0 0 10px rgba(56,189,248,0.35);
+}
+
+/* Hide inline header nav on tablet/phone so you only see the drawer */
+@media (max-width: 1024px){
+  header nav{ display: none; }
+}
+
+/* Tweak button size on very small phones */
+@media (max-width: 480px){
+  .hamburger{ font-size: 20px; padding: 7px 10px; }
+}
+/* === AI Console Section === */
+#terminal-intro {
+  text-align: center;
+  padding: 4rem 1rem;
+}
+
+#terminal-intro .section-title {
+  font-size: 1.8rem;
+  color: #38bdf8;
+  margin-bottom: 1rem;
+  text-shadow: 0 0 10px #38bdf8;
+}
+
+/* Terminal look */
+.terminal {
+  background: #0d1117;
+  color: #38bdf8;
+  font-family: 'Courier New', monospace;
+  padding: 20px;
+  border-radius: 8px;
+  width: 80%;
+  max-width: 600px;
+  margin: 20px auto;
+  height: 220px;
+  overflow-y: auto;
+  box-shadow: 0 0 15px #38bdf8;
+  text-align: left;
+}
+
+/* Button style */
+.terminal-btn {
+  margin-top: 10px;
+  padding: 10px 20px;
+  background: #38bdf8;
+  border: none;
+  color: #0d1117;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: 0.3s ease;
+}
+.terminal-btn:hover {
+  background: #38bdf8;
+}
+
+  </style>
+</head>
+<body>
+  <canvas id="bg"></canvas>
+  <header>
+    <!-- Drawer overlay + panel -->
+<div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <button class="drawer-close" id="drawer-close" aria-label="Close menu">×</button>
+  <nav class="drawer-nav">
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</aside>
+
+<!-- Fixed left hamburger button -->
+<button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">☰</button>
+
+    <h1 style=" margin-left: 3.5rem;">R. Bakkiyalakshmi</h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#research">Research</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div>
+      <a href="mailto:bakkiyalakshmibsc.cs2425@gmail.com">📧EMAIL</a>
+      <a href="https://www.linkedin.com/in/bakkiyalakshmi-r-696166291" target="_blank">💼LINKEDIN</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-text">
+      <h2>Welcome to My AI World</h2>
+      <p class="glitch">AI Developer | Researcher | Innovator</p>
+      <a href="#projects" class="btn">Explore My Work</a>
+
+    </div>
+    <div class="hero-img">
+      <img src="https://cdn-icons-png.flaticon.com/512/4712/4712039.png" alt="AI Robot">
+    </div>
+  </section>
+  <!-- AI Console Section -->
+<section id="terminal-intro">
+  <h2 class="section-title">AI Console</h2>
+  <div class="terminal" id="terminal">
+    <p id="terminal-text"></p>
+  </div>
+  <button class="terminal-btn" onclick="startTerminal()">Launch Terminal</button>
+</section>
+
+  <!--about-->
+  <section id="about">
+  <h2>About Me</h2>
+  <div class="about-container">
+
+    <!-- Left: Personal Intro & Fun Facts -->
+    <div class="about-left">
+      
+      <h3>Hi, I’m R. Bakkiyalakshmi 👋</h3>
+      <p>
+        I am an AI Developer passionate about building intelligent systems inspired by the human brain. 
+        My journey hasn’t been straightforward — I often struggled with finding proper mentorship and the right learning materials. 
+        Instead of giving up, I spent countless nights self-learning and experimenting with code, which strengthened my problem-solving skills and resilience. 
+        These experiences shaped my vision: to create transformative AI solutions in healthcare, environment, and global innovation.
+      </p>
+
+      <!-- Typing effect for roles -->
+      <p class="typing"></p>
+
+      <!-- Fun fact cards -->
+      <div class="fun-cards">
+        <div class="card">🎨 Loves AI Art</div>
+        <div class="card">🌱 Eco-friendly Innovator</div>
+        <div class="card">🤖 AI Chatbot Developer</div>
+        <div class="card">📚 Lifelong Learner</div>
+      </div>
+    </div>
+
+    <!-- Right: Interactive Timeline -->
+    <div class="about-right">
+      <div class="timeline">
+        <div class="milestone" data-title="Started AI Journey" data-desc="Learned Python & basic ML">2025</div>
+        <div class="milestone" data-title="M.Sc. Computer Science" data-desc="NIT Trichy – Specialized in AI & ML">2027</div>
+        <div class="milestone" data-title="First AI Project" data-desc="Built smart waste classifier 'TrazyBin'">2028</div>
+        <div class="milestone" data-title="Hackathon Winner" data-desc="International AI Hackathon 2029">2029</div>
+        <div class="milestone" data-title="Published Paper" data-desc="AI in Waste Management – IEEE 20229">2030</div>
+      </div>
+      <div class="milestone-popup"></div>
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- Education -->
+  <section id="education">
+    <h2>Education</h2>
+    <div class="timeline">
+      <div class="edu-item left">
+        <div class="edu-content">
+          <h3>M.Sc. Computer Science</h3>
+          <p>National Institute of Technology (NIT) Trichy</p>
+        </div>
+      </div>
+      <div class="edu-item right">
+        <div class="edu-content">
+          <h3>B.Sc. Computer Science</h3>
+          <p>SSKV College of Arts and Science for Women, Kanchipuram</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+  <h2>Skills</h2>
+  <p class="hint">(Click a skill block to expand)</p>
+  <div class="skills-blocks">
+
+    <!-- Programming -->
+    <div class="skill-block">
+      <div class="skill-header">
+        <h3>Programming</h3>
+        <span class="toggle-icon">+</span>
+      </div>
+      <div class="sub-skills">
+        <div class="sub-skill"><span>Python</span><div class="progress"><div class="progress-bar" style="--progress:100%"></div></div></div>
+        <div class="sub-skill"><span>Java</span><div class="progress"><div class="progress-bar" style="--progress:50%"></div></div></div>
+        <div class="sub-skill"><span>Dart</span><div class="progress"><div class="progress-bar" style="--progress:60%"></div></div></div>
+        <div class="sub-skill"><span>C++</span><div class="progress"><div class="progress-bar" style="--progress:75%"></div></div></div>
+      </div>
+    </div>
+
+    <!-- AI/ML -->
+    <div class="skill-block">
+      <div class="skill-header">
+        <h3>AI / ML</h3>
+        <span class="toggle-icon">+</span>
+      </div>
+      <div class="sub-skills">
+        <div class="sub-skill"><span>TensorFlow</span><div class="progress"><div class="progress-bar" style="--progress:85%"></div></div></div>
+        <div class="sub-skill"><span>PyTorch</span><div class="progress"><div class="progress-bar" style="--progress:80%"></div></div></div>
+        <div class="sub-skill"><span>Scikit-learn</span><div class="progress"><div class="progress-bar" style="--progress:60%"></div></div></div>
+        <div class="sub-skill"><span>ML Kit</span><div class="progress"><div class="progress-bar" style="--progress:75%"></div></div></div>
+      </div>
+    </div>
+
+    <!-- Web & App Development -->
+    <div class="skill-block">
+      <div class="skill-header">
+        <h3>Web & App Development</h3>
+        <span class="toggle-icon">+</span>
+      </div>
+      <div class="sub-skills">
+        <div class="sub-skill"><span>Flutter</span><div class="progress"><div class="progress-bar" style="--progress:90%"></div></div></div>
+        <div class="sub-skill"><span>Web Development</span><div class="progress"><div class="progress-bar" style="--progress:78%"></div></div></div>
+        <div class="sub-skill"><span>REST APIs</span><div class="progress"><div class="progress-bar" style="--progress:83%"></div></div></div>
+      </div>
+    </div>
+
+    <!-- Domains -->
+    <div class="skill-block">
+      <div class="skill-header">
+        <h3>Domains</h3>
+        <span class="toggle-icon">+</span>
+      </div>
+      <div class="sub-skills">
+        <div class="sub-skill"><span>Computer Vision</span><div class="progress"><div class="progress-bar" style="--progress:82%"></div></div></div>
+        <div class="sub-skill"><span>NLP</span><div class="progress"><div class="progress-bar" style="--progress:79%"></div></div></div>
+        <div class="sub-skill"><span>Generative AI</span><div class="progress"><div class="progress-bar" style="--progress:74%"></div></div></div>
+      </div>
+    </div>
+
+    <!-- Tools & Cloud -->
+    <div class="skill-block">
+      <div class="skill-header">
+        <h3>Tools & Cloud</h3>
+        <span class="toggle-icon">+</span>
+      </div>
+      <div class="sub-skills">
+        <div class="sub-skill"><span>GitHub</span><div class="progress"><div class="progress-bar" style="--progress:85%"></div></div></div>
+        <div class="sub-skill"><span>Docker</span><div class="progress"><div class="progress-bar" style="--progress:72%"></div></div></div>
+        <div class="sub-skill"><span>AWS</span><div class="progress"><div class="progress-bar" style="--progress:70%"></div></div></div>
+        <div class="sub-skill"><span>GCP</span><div class="progress"><div class="progress-bar" style="--progress:68%"></div></div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<section id="orbit">
+  <h2>Tech Stack</h2>
+  <div class="orbit-center">AI</div>
+  <div class="orbit-ring">
+    <div class="orbit-icon">🐍</div> <!-- Python -->
+    <div class="orbit-icon">☕</div> <!-- Java -->
+    <div class="orbit-icon">📱</div> <!-- Flutter -->
+    <div class="orbit-icon">🤖</div> <!-- ML -->
+    <div class="orbit-icon">🌐</div> <!-- Web -->
+    <div class="orbit-icon">⚡</div> <!-- Hackathon/Energy -->
+  </div>
+</section>
+
+
+<section id="projects">
+  <h2>Projects</h2>
+ <div class="grid">
+  <div class="card project-card"><h3>TrazyBin (Smart Waste Classifier)</h3>
+    <p>AI-powered Flutter app to classify waste and connect users with nearby collectors.</p></div>
+  <div class="card project-card"><h3>AI Healthcare Assistant</h3>
+    <p>NLP chatbot that analyzes symptoms and provides preliminary recommendations.</p></div>
+  <div class="card project-card"><h3>Generative AI Art</h3>
+    <p>GAN-based system generating art images inspired by painting styles.</p></div>
+  <div class="card project-card"><h3>Environmental AI</h3>
+    <p>AI models predicting air quality & suggesting eco-friendly urban solutions.</p></div>
+</div>
+</section>
+
+  <!-- Research -->
+  <section id="research">
+    <h2>Research & Achievements</h2>
+    <div class="grid">
+      <div class="card"><h3>Published Papers</h3><p>“AI in Waste Management” – IEEE 2028</p></div>
+      <div class="card"><h3>Awards</h3><p>Winner – International AI Hackathon 2027</p></div>
+      <div class="card"><h3>Talks</h3><p>Keynote Speaker – AI Future Summit 2029</p></div>
+    </div>
+  </section>
+
+ <section id="testimonials">
+  <h2>Testimonials</h2>
+  <div class="carousel">
+    <div class="carousel-item active">
+      <p>"Working with Bakkiyalakshmi on our hackathon project was inspiring. She contributed creative AI solutions and made the project a success."</p>
+      <h4>- Teammate, Hackathon 2025</h4>
+    </div>
+    <div class="carousel-item">
+      <p>"Bakkiyalakshmi has strong problem-solving skills and is always eager to learn new technologies. Her portfolio reflects her dedication."</p>
+      <h4>- Professor</h4>
+    </div>
+    <div class="carousel-item">
+      <p>"Her ability to explain AI concepts in a simple way makes her stand out as a future AI developer."</p>
+      <h4>- Peer, AI Club</h4>
+    </div>
+    <div class="carousel-item">
+      <p>"I was impressed by her digital portfolio – it is creative, interactive, and shows real passion for AI development."</p>
+      <h4>- Mentor, Coding Bootcamp</h4>
+    </div>
+    <button class="prev">❮</button>
+    <button class="next">❯</button>
+  </div>
+</section>
+
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <p style="text-align:center;">🤝 Have an idea? Let’s talk.</p>
+    <form class="contact-form">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2030 R. Bakkiyalakshmi | AI Developer Portfolio</p>
+  </footer>
+
+  
+
+  <!-- Scripts -->
+  <script>
+    // Animated background stars
+    const canvas = document.getElementById("bg");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let stars = [];
+    for (let i = 0; i < 150; i++) {
+      stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        radius: Math.random() * 1.5,
+        speed: Math.random() * 0.5
+      });
+    }
+
+    function animateStars() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#38bdf8";
+      stars.forEach(star => {
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+        ctx.fill();
+        star.y += star.speed;
+        if (star.y > canvas.height) {
+          star.y = 0;
+          star.x = Math.random() * canvas.width;
+        }
+      });
+      requestAnimationFrame(animateStars);
+    }
+    animateStars();
+
+    // Section reveal on scroll
+    const sections = document.querySelectorAll("section");
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    }, {threshold:0.2});
+    sections.forEach(sec => observer.observe(sec));
+
+    // Smooth scroll for nav links
+    document.querySelectorAll("nav a").forEach(link => {
+      link.addEventListener("click", e => {
+        e.preventDefault();
+        document.querySelector(link.getAttribute("href")).scrollIntoView({
+          behavior: "smooth"
+        });
+      });
+    });
+
+    //about
+    const roles = ["AI Developer", "Researcher", "Innovator", "Problem Solver"];
+let i=0, j=0;
+const typingEl = document.querySelector(".typing");
+function typeRole() {
+  if(i>=roles.length) i=0;
+  const text = roles[i].slice(0,j++);
+  typingEl.textContent = text;
+  if(j > roles[i].length){ j=0; i++; setTimeout(typeRole,800);} 
+  else setTimeout(typeRole,150);
+}
+typeRole();
+
+// Timeline popup
+const milestones = document.querySelectorAll(".milestone");
+const popup = document.querySelector(".milestone-popup");
+milestones.forEach(m => {
+  m.addEventListener("mouseenter", ()=>{
+    popup.innerHTML = `<strong>${m.dataset.title}</strong><p>${m.dataset.desc}</p>`;
+    popup.style.top = m.offsetTop + "px";
+    popup.style.opacity = 1;
+  });
+  m.addEventListener("mouseleave", ()=>{
+    popup.style.opacity = 0;
+  });
+});
+
+// Fun cards click
+document.querySelectorAll(".fun-cards .card").forEach(c=>{
+  c.addEventListener("click", ()=>{
+    alert("Fun fact: " + c.textContent);
+  });
+});
+    //skill blockS
+    // Animate progress bars when skills section comes into view
+const skillBlocks = document.querySelectorAll(".skill-block");
+
+// Toggle skill block on click
+skillBlocks.forEach(block => {
+  block.addEventListener("click", () => {
+    block.classList.toggle("active");
+
+    const bars = block.querySelectorAll(".progress-bar");
+    if(block.classList.contains("active")) {
+      // Animate progress bars
+      bars.forEach(bar => {
+        bar.style.width = bar.style.getPropertyValue("--progress");
+      });
+    } else {
+      bars.forEach(bar => bar.style.width = "0");
+    }
+  });
+});
+
+
+    // Contact form submit
+    document.querySelector(".contact-form").addEventListener("submit", e => {
+      e.preventDefault();
+      alert("Message submitted!");
+    });
+
+    // Animate section headers on scroll
+const headers = document.querySelectorAll("section h2");
+const headerObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.classList.add("visible");
+    }
+  });
+}, { threshold: 0.3 });
+
+headers.forEach(header => headerObserver.observe(header));
+// Animate skill bars on scroll
+const skillsSection = document.querySelector("#skills");
+const progressBars = document.querySelectorAll(".progress-bar");
+
+const skillsObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      progressBars.forEach(bar => {
+        bar.style.width = bar.style.getPropertyValue("--progress");
+      });
+      skillsObserver.unobserve(skillsSection);
+    }
+  });
+}, { threshold: 0.5 });
+
+skillsObserver.observe(skillsSection);
+
+//project
+const projectCards = document.querySelectorAll(".project-card");
+
+const projectObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    const card = entry.target;
+    // Alternate left/right
+    const index = [...projectCards].indexOf(card);
+    if (index % 2 !== 0) card.classList.add("right");
+
+    if (entry.isIntersecting) {
+      // Animate in
+      setTimeout(() => {
+        card.classList.add("visible");
+      }, index * 200);
+    } else {
+      // Animate out when leaving viewport
+      card.classList.remove("visible");
+    }
+  });
+}, { threshold: 0.3 });
+
+projectCards.forEach(card => projectObserver.observe(card));
+  </script>
+  <script>
+const items = document.querySelectorAll('.carousel-item');
+const prevBtn = document.querySelector('.prev');
+const nextBtn = document.querySelector('.next');
+let index = 0;
+
+function showItem(i) {
+  items.forEach((item, idx) => {
+    item.classList.remove('active');
+    if (idx === i) item.classList.add('active');
+  });
+}
+
+function nextItem() {
+  index = (index + 1) % items.length;
+  showItem(index);
+}
+
+function prevItem() {
+  index = (index - 1 + items.length) % items.length;
+  showItem(index);
+}
+
+nextBtn.addEventListener('click', nextItem);
+prevBtn.addEventListener('click', prevItem);
+
+// Auto-slide every 5 sec
+setInterval(nextItem, 5000);
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const sections = document.querySelectorAll("section h2, .orbit-center");
+
+  const revealOnScroll = () => {
+    sections.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight - 100) {
+        el.classList.add("visible");
+      }
+    });
+  };
+
+  window.addEventListener("scroll", revealOnScroll);
+  revealOnScroll(); // run on load
+});
+
+</script>
+<script>
+// Left drawer hamburger logic
+(function(){
+  const burger = document.getElementById('hamburger');
+  const drawer = document.getElementById('drawer');
+  const backdrop = document.getElementById('drawer-backdrop');
+  const closeBtn = document.getElementById('drawer-close');
+  const headerNav = document.querySelector('header nav');
+  const drawerLinks = document.getElementById('drawer-links');
+
+  // Clone your existing header <nav> links into the drawer
+  if (headerNav && drawerLinks) {
+    drawerLinks.innerHTML = headerNav.innerHTML;
+  }
+
+  function openDrawer(){
+    drawer.classList.add('open');
+    backdrop.classList.add('show');
+    burger.setAttribute('aria-expanded','true');
+    drawer.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDrawer(){
+    drawer.classList.remove('open');
+    backdrop.classList.remove('show');
+    burger.setAttribute('aria-expanded','false');
+    drawer.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+  }
+
+  burger.addEventListener('click', openDrawer);
+  closeBtn.addEventListener('click', closeDrawer);
+  backdrop.addEventListener('click', closeDrawer);
+
+  // Close drawer when a link is clicked
+  drawer.addEventListener('click', (e)=>{
+    if(e.target.tagName.toLowerCase() === 'a') closeDrawer();
+  });
+
+  // Close on ESC
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
+  });
+})();
+</script>
+
+<script>
+// === AI Console Typing Effect ===
+
+// Separate index for terminal (avoid conflict with About typing effect)
+let termIndex = 0;
+const textLines = [
+  "> Initializing AI Developer Portfolio...",
+  "> Loading profile...",
+  "> Name: R. Bakkiyalakshmi",
+  "> Role: AI Developer",
+  "> Skills: Python | Java | Flutter | AI/ML",
+  "> Mission: Building intelligent systems inspired by the human brain",
+  "> Ready for collaboration..."
+];
+
+function startTerminal() {
+  const terminal = document.getElementById("terminal-text");
+  terminal.innerHTML = "";
+  termIndex = 0;
+
+  function typeLine() {
+    if (termIndex < textLines.length) {
+      // Add each line one after another
+      terminal.innerHTML += textLines[termIndex] + "<br>";
+      termIndex++;
+      setTimeout(typeLine, 800); // Adjust typing delay
+    }
+  }
+
+  typeLine();
+}
+
+// Attach to Launch Button
+const launchBtn = document.getElementById("launch-btn");
+if (launchBtn) {
+  launchBtn.addEventListener("click", startTerminal);
+}
+</script>
+
+
+</body>
+</html>
+
